@@ -15,6 +15,7 @@ function App() {
         >
           <img
             src={viteLogo}
+            style={{ width: '20rem', height: '20rem' }}
             className="logo"
             alt="Vite logo"
           />
