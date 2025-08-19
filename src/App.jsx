@@ -1,50 +1,42 @@
-import { useState } from 'react';
-import reactLogo from './assets/react.svg';
-import viteLogo from '/Aviad.jpg';
-import './App.css';
+import { useState, useMemo } from 'react';
 
-function App() {
+export default function App() {
   const [count, setCount] = useState(0);
+  const [isDark, setIsDark] = useState(false);
 
+  const num = count;
+
+  function slowFunction(count) {
+    console.log('Calling slow function');
+    for (let i = 0; i < 2000000000; i++) {}
+    return count * 2;
+  }
+
+  const themeStyles = {
+    backgroundColor: isDark ? 'black' : 'white',
+    color: isDark ? 'white' : 'black',
+  };
+
+  const doubleNumber = useMemo(() => {
+    if (!num) return 0;
+    return slowFunction(count);
+  }, [count]);
   return (
-    <>
-      <div>
-        <a
-          href="https://vite.dev"
-          target="_blank"
-        >
-          <img
-            src={viteLogo}
-            style={{ width: '20rem', height: '20rem' }}
-            className="logo"
-            alt="Vite logo"
-          />
-        </a>
-        <a
-          href="https://react.dev"
-          target="_blank"
-        >
-          <img
-            src={reactLogo}
-            className="logo react"
-            alt="React logo"
-          />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div>
+      <input
+        type="number"
+        value={num}
+        onChange={(e) => setCount(parseInt(e.target.value) || 0)}
+      />
+      <button
+        onClick={() => {
+          setIsDark(!isDark);
+        }}
+      >
+        toggle theme
+      </button>
+      <br />
+      <div style={themeStyles}>{doubleNumber}</div>
+    </div>
   );
 }
-
-export default App;

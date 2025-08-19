@@ -1,12 +1,24 @@
-# React + Vite
+# Task: Create a React Example Demonstrating useMemo and Expensive Computation
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+// In this task, you will build a simple React application that demonstrates the use of the useMemo hook to optimize performance when dealing with expensive computations. Follow the steps below:
 
-Currently, two official plugins are available:
+// 1. **Set up State:**
+// - Create a functional component called App.
+// - Use the useState hook to create two pieces of state:
+// - number: a number input by the user (default value: 0).
+// - dark: a boolean to toggle between dark and light themes (default value: false).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+// 2. **Expensive Computation:**
+// - Write a function called slowFunction that takes a number and simulates a slow calculation (for example, by running a long loop).
+// - The function should return double the input number.
 
-## Expanding the ESLint configuration
+// 3. **Optimize with useMemo:**
+// - Use the useMemo hook to memoize the result of slowFunction(number). This ensures the expensive calculation only runs when number changes, not when other state (like dark) changes.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+// 4. **Theme Styles:**
+// - Create a themeStyles object that sets the background and text color based on the dark state.
+
+// 5. **Render the UI:**
+// - Render an input field for the user to enter a number. When the value changes, update the number state.
+// - Render a button to toggle the theme between dark and light.
+// - Display the result of the expensive calculation (doubleNumber) in a styled div using themeStyles.
